@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/athulkrishnagopakumar/project/SmartScape/notebooks/xgb_optuna_mlflow/mlruns/144135713246551722/1c016cb7b8fa4b8885820e2f501fa325/artifacts
+end_time: 1768930566368
+entry_point_name: ''
+experiment_id: '144135713246551722'
+lifecycle_stage: active
+run_id: 1c016cb7b8fa4b8885820e2f501fa325
+run_name: export_artifacts
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1768930566357
+status: 3
+tags: []
+user_id: athulkrishnagopakumar

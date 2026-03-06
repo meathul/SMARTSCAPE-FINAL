@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav>
+    <div class="logo"><img src="assets/logo.png" class="logo-img"></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="selector.html">Analyze</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="reports.html">Reports</a></li>
+    </ul>
+  </nav>
+
+  <div class="dashboard-header">
+    <div>
+      <h1 id="region-title">Region Analysis</h1>
+      <p id="region-subtitle" style="opacity: 0.85; margin-top: 0.25rem;"></p>
+    </div>
+    <div class="dashboard-actions">
+      <button id="download-pdf-btn">📥 Download PDF</button>
+      <button id="save-hazard-map-btn">💾 Save Hazard Map</button>
+      <button>📊 Export Data</button>
+      <button onclick="window.location.href='selector.html'">← Back</button>
+    </div>
+  </div>
+
+  <div class="dashboard-content">
+    <div>
+      <div class="map-section" style="padding: 0; overflow: hidden;">
+        <iframe
+          id="folium-map"
+          title="Hazard Heatmap"
+          style="width:100%; height:100%; border:0; border-radius: 12px;"
+        ></iframe>
+      </div>
+
+      <!-- Buildability Planner (zoning + building placement) -->
+      <div class="metrics-card" id="buildability-card" style="margin-top: 1.5rem;">
+        <h3 style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <span>Buildability Planner</span>
+          <span id="buildability-status" style="font-size:0.85rem; opacity:0.9;">—</span>
+        </h3>
+
+        <div class="metric-row" style="gap: 12px; align-items: flex-start;">
+          <div style="flex:1; min-width: 220px;">
+            <div class="metric-label" style="margin-bottom: 6px;">Thresholds (risk 0..1)</div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <label style="display:flex;flex-direction:column;gap:6px;">
+                <span class="metric-label">Buildable ≤</span>
+                <input id="thr-buildable" type="number" step="0.01" min="0" max="1" value="0.50" />
+              </label>
+              <label style="display:flex;flex-direction:column;gap:6px;">
+                <span class="metric-label">Non-buildable ≥</span>
+                <input id="thr-nonbuildable" type="number" step="0.01" min="0" max="1" value="0.70" />
+              </label>
+            </div>
+
+            <div style="margin-top: 10px; display:flex; gap:10px; flex-wrap: wrap;">
+              <button id="compute-zones-btn" type="button">Compute Zones</button>
+              <button id="clear-zones-btn" type="button" style="opacity:0.9;">Clear</button>
+            </div>
+
+            <div style="margin-top: 10px; font-size: 0.9rem; color:#cbd5e1;">
+              Buildable = green, Caution = amber, Non-buildable = red.
+            </div>
+          </div>
+
+          <div style="flex:1; min-width: 240px;">
+            <div class="metric-label" style="margin-bottom: 6px;">Proposed building plan</div>
+
+            <input id="building-geojson" type="file" accept=".json,.geojson,application/geo+json,application/json" />
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+              <label style="display:flex;flex-direction:column;gap:6px;">
+                <span class="metric-label">Rotation step (deg)</span>
+                <input id="plan-rotation-step" type="number" step="1" min="1" max="90" value="15" />
+              </label>
+              <label style="display:flex;flex-direction:column;gap:6px;">
+                <span class="metric-label">Candidates</span>
+                <input id="plan-candidates" type="number" step="10" min="20" max="2000" value="300" />
+              </label>
+            </div>
+
+            <div style="margin-top: 10px; display:flex; gap:10px; flex-wrap: wrap;">
+              <button id="suggest-placement-btn" type="button">Suggest Placement</button>
+              <a id="open-plan-report" href="#" target="_blank" rel="noopener" style="display:none; align-self:center; color:#10b981; font-weight:600;">Open report</a>
+            </div>
+
+            <div id="plan-summary" style="margin-top:10px; font-size:0.9rem; color:#cbd5e1;">
+              You can upload a GeoJSON polygon of the building footprint, or draw one in <a href="selector.html" style="color:#10b981; font-weight:600;">Analyze</a> (Building Plan mode). The placement check always uses your selected site polygon.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="analytics-panel">
+      <div class="score-card">
+        <div class="score-value" id="climate-score">--</div>
+        <div class="score-label">Climate Resilience Score</div>
+      </div>
+
+      <div class="metrics-card">
+        <h3>Key Metrics</h3>
+        <div class="metric-row"><span class="metric-label">UHI Risk Level</span><span class="risk-badge" id="uhi-risk">--</span></div>
+        <div class="metric-row"><span class="metric-label">Model Output</span><span class="metric-value" id="model-output">--</span></div>
+        <div class="metric-row"><span class="metric-label">Flood Risk</span><span class="risk-badge" id="flood-risk">--</span></div>
+        <div class="metric-row"><span class="metric-label">Centroid</span><span class="metric-value" id="centroid">--</span></div>
+        <div class="metric-row"><span class="metric-label">Data Row Used</span><span class="metric-value" id="used-row">--</span></div>
+      </div>
+
+      <div class="metrics-card" id="weather-card">
+        <h3>Current Weather</h3>
+        <div class="metric-row"><span class="metric-label">Temperature</span><span class="metric-value" id="weather-temp">--</span></div>
+        <div class="metric-row"><span class="metric-label">Wind</span><span class="metric-value" id="weather-wind">--</span></div>
+        <div class="metric-row"><span class="metric-label">Condition</span><span class="metric-value" id="weather-condition">--</span></div>
+        <div class="metric-row"><span class="metric-label">Observed</span><span class="metric-value" id="weather-time">--</span></div>
+      </div>
+
+      <div class="recommendations">
+        <h3>AI Recommendations</h3>
+        <div class="recommendation-item" id="rec-1"><strong>—</strong><p></p></div>
+        <div class="recommendation-item" id="rec-2"><strong>—</strong><p></p></div>
+        <div class="recommendation-item" id="rec-3"><strong>—</strong><p></p></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/ui/js/main.js"></script>
+</body>
+</html>

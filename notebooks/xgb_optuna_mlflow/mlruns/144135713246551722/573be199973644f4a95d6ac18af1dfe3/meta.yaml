@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/athulkrishnagopakumar/project/SmartScape/notebooks/xgb_optuna_mlflow/mlruns/144135713246551722/573be199973644f4a95d6ac18af1dfe3/artifacts
+end_time: 1768930566299
+entry_point_name: ''
+experiment_id: '144135713246551722'
+lifecycle_stage: active
+run_id: 573be199973644f4a95d6ac18af1dfe3
+run_name: final_xgboost_model
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1768930497834
+status: 3
+tags: []
+user_id: athulkrishnagopakumar

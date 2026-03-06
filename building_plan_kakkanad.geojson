@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "properties": {
+    "name": "Proposed Building - Kakanad",
+    "type": "Residential"
+  },
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [76.338200, 10.015500],
+        [76.338650, 10.015500],
+        [76.338720, 10.015750],
+        [76.338500, 10.016000],
+        [76.338200, 10.015900],
+        [76.338200, 10.015500]
+      ]
+    ]
+  }
+}

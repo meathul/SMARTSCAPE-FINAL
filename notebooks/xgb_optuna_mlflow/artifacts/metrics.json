@@ -1,0 +1,7 @@
+{
+  "test_auc": 0.7775327742,
+  "best_iteration": 628,
+  "use_gpu": true,
+  "drop_coords": false,
+  "seed": 42
+}
